@@ -40,14 +40,9 @@ public class MainActivity extends Activity {
         webView.setWebViewClient(new WebViewClient());
         webView.setWebChromeClient(new WebChromeClient());
         webView.setBackgroundColor(0xFF000000);
-        webView.setFocusable(true);
-        webView.setFocusableInTouchMode(true);
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        webView.setLongClickable(false);
-        webView.setOnLongClickListener(v -> true);
 
         setContentView(webView);
-        webView.requestFocus();
         webView.loadUrl("file:///android_asset/index.html");
     }
 
