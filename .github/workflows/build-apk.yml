@@ -27,16 +27,30 @@ jobs:
 
       - name: Build APK
         run: |
+          set -e
           mkdir -p build/classes
           BT="$ANDROID_SDK_ROOT/build-tools/34.0.0"
           PLAT="$ANDROID_SDK_ROOT/platforms/android-34/android.jar"
 
+          echo "=== Compiling Java ==="
           javac --release 8 -cp "$PLAT" -d build/classes MainActivity.java
-          "$BT/d8" --lib "$PLAT" --output build build/classes/*.class
+          echo "=== Compiled classes: ==="
+          find build/classes -name "*.class"
+
+          echo "=== Converting to DEX with d8 ==="
+          CLASS_FILES=$(find build/classes -name "*.class")
+          if [ -z "$CLASS_FILES" ]; then
+            echo "ERROR: No .class files generated!"
+            exit 1
+          fi
+          "$BT/d8" --lib "$PLAT" --output build $CLASS_FILES
+
+          echo "=== Packaging APK with aapt2 ==="
           "$BT/aapt2" link -o build/unsigned.apk -I "$PLAT" --manifest AndroidManifest.xml -A assets
           (cd build && zip -q unsigned.apk classes.dex)
           "$BT/zipalign" -f 4 build/unsigned.apk build/aligned.apk
 
+          echo "=== Signing APK ==="
           if [ ! -f debug.keystore ]; then
             keytool -genkeypair -v -keystore debug.keystore \
               -storepass android -alias androiddebugkey -keypass android \
@@ -46,6 +60,9 @@ jobs:
 
           "$BT/apksigner" sign --ks debug.keystore --ks-pass pass:android \
             --key-pass pass:android --out build/GTA6-Mobile.apk build/aligned.apk
+
+          echo "=== Build successful! ==="
+          ls -lh build/GTA6-Mobile.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
