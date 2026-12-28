@@ -1,0 +1,54 @@
+name: Build GTA6 APK
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android Platform
+        run: |
+          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Build APK
+        run: |
+          mkdir -p build/classes
+          BT="$ANDROID_SDK_ROOT/build-tools/34.0.0"
+          PLAT="$ANDROID_SDK_ROOT/platforms/android-34/android.jar"
+
+          javac --release 8 -cp "$PLAT" -d build/classes MainActivity.java
+          "$BT/d8" --lib "$PLAT" --output build build/classes/*.class
+          "$BT/aapt2" link -o build/unsigned.apk -I "$PLAT" --manifest AndroidManifest.xml -A assets
+          (cd build && zip -q unsigned.apk classes.dex)
+          "$BT/zipalign" -f 4 build/unsigned.apk build/aligned.apk
+
+          if [ ! -f debug.keystore ]; then
+            keytool -genkeypair -v -keystore debug.keystore \
+              -storepass android -alias androiddebugkey -keypass android \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+          "$BT/apksigner" sign --ks debug.keystore --ks-pass pass:android \
+            --key-pass pass:android --out build/GTA6-Mobile.apk build/aligned.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GTA6-Mobile-APK
+          path: build/GTA6-Mobile.apk
