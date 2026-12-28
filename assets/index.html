@@ -1,15 +1,15 @@
 <!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>GTA 6 موبایل</title>
 <style>
 :root{box-sizing:border-box;--f:clamp(72px,26vh,100px);--a:clamp(58px,20vh,80px);--w:clamp(46px,16vh,62px)}
-html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Tahoma,Arial,sans-serif;color:#fff;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Tahoma,Arial,sans-serif;color:#fff;touch-action:auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 canvas{position:absolute;top:0;left:0;width:100%;height:100%;display:block;touch-action:none}
-.ov{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;background:rgba(5,5,15,.88);z-index:5;text-align:center;padding:10px;overflow:auto;touch-action:pan-y}
+.ov{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;background:rgba(5,5,15,.88);z-index:5;text-align:center;padding:10px;overflow:auto;touch-action:auto}
 .ov>*{margin:4px 0}
 .ov>:first-child{margin-top:auto}.ov>:last-child{margin-bottom:auto}
 .h{display:none!important}
 h1{font-size:54px;margin:0;color:#ffb400;letter-spacing:3px;text-shadow:0 0 18px #f60}
 h2{margin:0}
-.b,.b2{background:#ffb400;color:#111;border:0;border-radius:10px;padding:9px 24px;font:bold 17px Tahoma;min-width:190px;cursor:pointer}
+.b,.b2{background:#ffb400;color:#111;border:0;border-radius:10px;padding:9px 24px;font:bold 17px Tahoma;min-width:190px;cursor:pointer;pointer-events:auto}
 .b2{min-width:0;padding:6px 14px;font-size:14px}
 .b.on{outline:3px solid #fff}
 .r{display:flex;gap:12px;align-items:center;justify-content:space-between;width:min(420px,90vw);background:#223;padding:6px 12px;border-radius:8px}
@@ -43,22 +43,28 @@ body.car #wp{right:calc(20px + 2*var(--w) + 24px)}
 <div id="ui" class="h"><div class="ab" id="fire">🔥</div><div class="ab" id="act">🚗</div><div class="ab" id="wp">🔫⇄</div><div class="ab" id="ps">⏸</div>
 <div class="ab dv" id="lt">◀<i>چپ</i></div><div class="ab dv" id="rt">▶<i>راست</i></div><div class="ab dv" id="brk">▼<i>ترمز</i></div><div class="ab dv" id="gas">▲<i>گاز</i></div></div>
 <div id="pb" style="position:absolute;visibility:hidden;pointer-events:none;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)"></div>
-<div id="m" class="ov"><h1>GTA 6</h1><div>نسخه موبایل</div><button class="b" id="go" onclick="startGame()" ontouchend="event.preventDefault();startGame()">شروع بازی</button><button class="b" id="st" onclick="openSettings()" ontouchend="event.preventDefault();openSettings()">تنظیمات</button>
+<div id="m" class="ov"><h1>GTA 6</h1><div id="dbg">نسخه موبایل</div><button class="b" id="go">شروع بازی</button><button class="b" id="st">تنظیمات</button>
 <small>پیاده: جوی‌استیک سمت چپ صفحه • 🔥 شلیک • 🚗 سوار شدن / ورود به اسلحه‌فروشی • 🔫⇄ تعویض اسلحه<br>داخل ماشین: دکمه‌های ◀ ▶ برای فرمان، ▲ گاز، ▼ ترمز، 🚪 پیاده شدن، 🔥 شلیک<br>کامپیوتر: WASD یا جهت‌ها، Space شلیک، E سوار/پیاده، Q تعویض سلاح<br>آدم بکشی ستاره می‌گیری و پلیس میاد دستگیرت کنه!</small></div>
 <div id="s" class="ov h"><h2>تنظیمات</h2>
 <div class="r"><span>🔊 صدا</span><input type="range" id="vol" min="0" max="1" step=".05"></div>
 <div class="r"><span>افکت‌های صوتی</span><input type="checkbox" id="sfx"></div>
-<div class="r"><span>🎨 گرافیک</span><span><button class="b2 g" data-q="0" onclick="setQ(0)">کم</button> <button class="b2 g" data-q="1" onclick="setQ(1)">متوسط</button> <button class="b2 g" data-q="2" onclick="setQ(2)">بالا</button></span></div>
-<button class="b" id="bk" onclick="closeSettings()" ontouchend="event.preventDefault();closeSettings()">بازگشت</button></div>
+<div class="r"><span>🎨 گرافیک</span><span><button class="b2 g" data-q="0">کم</button> <button class="b2 g" data-q="1">متوسط</button> <button class="b2 g" data-q="2">بالا</button></span></div>
+<button class="b" id="bk">بازگشت</button></div>
 <div id="sh" class="ov h"></div>
 <div id="rot">📱 لطفاً گوشی را افقی بگیرید 🔄</div>
 <script>
-window.onerror=function(m,s,l,c){try{var e=document.getElementById('err');if(e){e.style.display='block';e.textContent='ERR: '+m+' (line '+l+')';}}catch(x){}};
+window.onerror=function(m,s,l,c){try{var e=document.getElementById('err');if(e){e.style.display='block';e.textContent='ERR: '+m+' (line '+l+')';}var d=document.getElementById('dbg');if(d)d.textContent='JS ERR: '+m;}catch(x){}};
 const $=id=>document.getElementById(id),C=$('c'),X=C.getContext('2d');
 const P=470,R=110,N=8,WS=N*P,PI=Math.PI,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),M=Math;
 let Q={g:1,v:.7,sfx:1};try{Object.assign(Q,JSON.parse(localStorage.q))}catch(e){}
 const sv=()=>{try{localStorage.q=JSON.stringify(Q)}catch(e){}};
 let W,H,D,K=1,SL=0,SR=0,mz=110,stv=0,lastCar=null,run=0,shopOpen=0,p,peds,cars,bul,dec,stars,crimeT,msg='',msgT=0,cam={x:0,y:0,z:1},cd,noiseT,wpn,own,ammo,spawnT,bustT,jp=null,jo,jk={x:0,y:0},fh=0,AC,eo,eg,so,sg;
+function addTap(el,fn){if(!el)return;let lock=0;
+ const go=e=>{if(e&&e.cancelable){try{e.preventDefault()}catch(x){}}const t=Date.now();if(t-lock<280)return;lock=t;fn()};
+ el.addEventListener('touchstart',go,{passive:false});
+ el.addEventListener('mousedown',go);
+ el.addEventListener('click',go);
+}
 function rs(){D=Q.g==0?1:M.min(devicePixelRatio||1,Q.g==1?1.5:2);W=innerWidth;H=innerHeight;C.width=W*D;C.height=H*D;K=M.min(W,H)/520;
  try{const cs=getComputedStyle($('pb'));SL=parseFloat(cs.paddingLeft)||0;SR=parseFloat(cs.paddingRight)||0}catch(e){}
  mz=M.round(cl(H*.24,72,110))}
@@ -98,8 +104,8 @@ function nz(d,v){try{if(!AC||!Q.sfx)return;const n=AC.sampleRate*d|0,b=AC.create
 const keys={},tb={g:0,b:0,l:0,r:0};
 onkeydown=e=>{const kc=e.code||'';if(run&&!shopOpen&&(kc=='Space'||kc.slice(0,5)=='Arrow'))e.preventDefault();keys[kc]=1;if(e.repeat)return;if(kc=='KeyE')act();if(kc=='KeyQ')wp();if(kc=='Escape')pause()};onkeyup=e=>keys[e.code||'']=0;
 function joyStart(x,y){if(run&&!shopOpen&&p&&!p.v&&x<W*.5&&jp==null){jo={x,y};jk={x:0,y:0};return true}return false}
-C.addEventListener('touchstart',e=>{for(let i=0;i<e.changedTouches.length;i++){const t=e.changedTouches[i];if(joyStart(t.clientX,t.clientY)){jp=t.identifier;if(e.preventDefault)e.preventDefault();break}}},{passive:false});
-C.addEventListener('touchmove',e=>{if(jp!=null){for(let i=0;i<e.changedTouches.length;i++){const t=e.changedTouches[i];if(t.identifier===jp){jk.x=cl((t.clientX-jo.x)/55,-1,1);jk.y=cl((t.clientY-jo.y)/55,-1,1);if(e.preventDefault)e.preventDefault();break}}}},{passive:false});
+C.addEventListener('touchstart',e=>{for(let i=0;i<e.changedTouches.length;i++){const t=e.changedTouches[i];if(joyStart(t.clientX,t.clientY)){jp=t.identifier;if(e.cancelable)e.preventDefault();break}}},{passive:false});
+C.addEventListener('touchmove',e=>{if(jp!=null){for(let i=0;i<e.changedTouches.length;i++){const t=e.changedTouches[i];if(t.identifier===jp){jk.x=cl((t.clientX-jo.x)/55,-1,1);jk.y=cl((t.clientY-jo.y)/55,-1,1);if(e.cancelable)e.preventDefault();break}}}},{passive:false});
 function joyEnd(e){if(jp!=null){for(let i=0;i<e.changedTouches.length;i++){const t=e.changedTouches[i];if(t.identifier===jp){jp=null;jk={x:0,y:0};break}}}}
 C.addEventListener('touchend',joyEnd,{passive:false});C.addEventListener('touchcancel',joyEnd,{passive:false});
 C.addEventListener('mousedown',e=>{if(joyStart(e.clientX,e.clientY))jp='m';});
@@ -109,8 +115,8 @@ function rtb(){tb.g=tb.b=tb.l=tb.r=0;document.querySelectorAll('.ab.p').forEach(
 function rst(){rtb();fh=0;for(const k in keys)keys[k]=0;jp=null;jk={x:0,y:0}}
 addEventListener('blur',rst);document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});document.addEventListener('contextmenu',e=>e.preventDefault());
 function bindBtn(id,dn,up){const el=$(id);if(!el)return;let act=false;
- const press=e=>{if(e&&e.preventDefault)e.preventDefault();el.classList.add('p');if(!act){act=true;dn()}};
- const rel=e=>{if(e&&e.preventDefault)e.preventDefault();el.classList.remove('p');act=false;if(up)up()};
+ const press=e=>{if(e&&e.cancelable){try{e.preventDefault()}catch(x){}}el.classList.add('p');if(!act){act=true;dn()}};
+ const rel=e=>{if(e&&e.cancelable){try{e.preventDefault()}catch(x){}}el.classList.remove('p');act=false;if(up)up()};
  el.addEventListener('touchstart',press,{passive:false});el.addEventListener('touchend',rel,{passive:false});el.addEventListener('touchcancel',rel,{passive:false});
  el.addEventListener('mousedown',press);el.addEventListener('mouseup',rel);el.addEventListener('mouseleave',rel)}
 bindBtn('fire',()=>fh=1,()=>fh=0);bindBtn('act',()=>act());bindBtn('wp',()=>wp());bindBtn('ps',()=>pause());
@@ -122,16 +128,18 @@ function act(){if(!run||shopOpen)return;const v=p.v;
  if(M.hypot(p.x-SH[0],p.y-SH[1])<50){rst();shopOpen=1;shopUI();$('sh').classList.remove('h');return}
  const c=near();if(c){if(c.ai&&c.k!='cop')wanted(1);if(c.k=='cop')wanted(2);c.ai=0;c.s*=.2;p.v=c;rtb();jp=null;jk={x:0,y:0};stv=0;snd(300,.15,'square',.1)}}
 function shopUI(){let h='<h2>🔫 اسلحه‌فروشی</h2><div>موجودی: $'+p.m+'</div>';
- WP.forEach((w,i)=>{h+='<div class="r"><b>'+w.n+'</b><span>'+(own[i]?'مهمات: '+(ammo[i]==1/0?'∞':ammo[i]):'')+'</span>'+(i?'<button class="b2" onclick="buy('+i+')" ontouchend="event.preventDefault();buy('+i+')">'+(own[i]?'پر کردن $150':'خرید $'+w.p)+'</button>':'<span>رایگان</span>')+'</div>'});
- h+='<button class="b" onclick="closeShop()" ontouchend="event.preventDefault();closeShop()">خروج</button>';$('sh').innerHTML=h}
+ WP.forEach((w,i)=>{h+='<div class="r"><b>'+w.n+'</b><span>'+(own[i]?'مهمات: '+(ammo[i]==1/0?'∞':ammo[i]):'')+'</span>'+(i?'<button class="b2 buyb" data-buy="'+i+'">'+(own[i]?'پر کردن $150':'خرید $'+w.p)+'</button>':'<span>رایگان</span>')+'</div>'});
+ h+='<button class="b" id="shop-close">خروج</button>';$('sh').innerHTML=h;
+ document.querySelectorAll('.buyb').forEach(b=>addTap(b,()=>buy(+b.dataset.buy)));
+ addTap($('shop-close'),closeShop);}
 function buy(i){const w=WP[i];if(!own[i]){if(p.m>=w.p){p.m-=w.p;own[i]=1;ammo[i]=w.a;wpn=i}}else if(p.m>=150){p.m-=150;ammo[i]+=w.a*.7|0}shopUI()}
 function closeShop(){shopOpen=0;$('sh').classList.add('h')}
 function pause(){if(!run)return;run=0;rst();$('m').classList.remove('h');$('go').textContent='ادامه بازی'}
-function startGame(){if(run)return;try{au()}catch(e){}try{fs()}catch(e){}try{if(!p)newGame();rst();run=1;$('m').classList.add('h');$('ui').classList.remove('h')}catch(e){var er=$('err');if(er){er.style.display='block';er.textContent='START ERR: '+e.message}}}
-function openSettings(){if(shopOpen)return;try{$('m').classList.add('h');$('s').classList.remove('h');sy()}catch(e){var er=$('err');if(er){er.style.display='block';er.textContent='SET ERR: '+e.message}}}
+function startGame(){const d=$('dbg');if(d)d.textContent='شروع...';try{au()}catch(e){}try{fs()}catch(e){}try{if(!p)newGame();rst();run=1;$('m').classList.add('h');$('ui').classList.remove('h')}catch(e){var er=$('err');if(er){er.style.display='block';er.textContent='START ERR: '+e.message}}}
+function openSettings(){const d=$('dbg');if(d)d.textContent='تنظیمات...';if(shopOpen)return;try{$('m').classList.add('h');$('s').classList.remove('h');sy()}catch(e){var er=$('err');if(er){er.style.display='block';er.textContent='SET ERR: '+e.message}}}
 function closeSettings(){$('s').classList.add('h');$('m').classList.remove('h')}
 function setQ(q){Q.g=q;sv();sy();rs()}
-function fs(){try{const lk=()=>{try{if(screen.orientation&&typeof screen.orientation.lock==='function')screen.orientation.lock('landscape').catch(()=>{})}catch(e){}};lk()}catch(e){}}
+function fs(){try{if(screen.orientation&&typeof screen.orientation.lock==='function')screen.orientation.lock('landscape').catch(()=>{});}catch(e){}}
 function sy(){$('vol').value=Q.v;$('sfx').checked=!!Q.sfx;document.querySelectorAll('.g').forEach(b=>b.classList.toggle('on',b.dataset.q==Q.g))}
 $('vol').oninput=e=>{Q.v=+e.target.value;sv();snd(400,.1,'square',.2)};
 $('sfx').onchange=e=>{Q.sfx=e.target.checked?1:0;sv()};
@@ -183,5 +191,4 @@ function upd(dt){
  for(const e of peds)if(!e.dead&&p.v&&M.abs(p.v.s)>90&&M.hypot(e.x-p.x,e.y-p.y)<p.v.t.r+8)kill(e,1);
  for(const b of bul){for(let s=0;s<2&&b.l>0;s++){b.x+=b.vx*dt/2;b.y+=b.vy*dt/2;if(inB(b.x,b.y)){b.l=0;break}
   if(b.o){for(const e of peds)if(!e.dead&&M.hypot(e.x-b.x,e.y-b.y)<12){b.l=0;e.hp-=b.d;e.fl=5;if(e.hp<=0)kill(e,1);else if(e.cop)wanted(2);break}
-   if(b.l>0)for(const c of cars)if(!c.dead&&c!=p.v&&M.hypot(c.x-b.x,c.y-b.y)<c.t.r+3){b.l=0;c.hp-=b.d;if(c.hp<=0){c.dead=1;wanted(c.k=='cop'?3:1)}break}}
-  else if(M.hypot(p.x-b.x,p.y-b.y)<(p.v?p.v.t.r:11)){b.l=0;p.hp-=b.d;snd(150,.06,'squ
+   if(b.l>0)for(const c of cars)if(!c.dead&&c
